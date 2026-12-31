@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import { showDrafts } from '../../lib/posts';
+import { profile } from '../../lib/profile';
+---
+<Site title="소개 | woo94" description={profile.tagline} noindex={showDrafts} here="about">
+  <main id="main" class="page"><h1>소개</h1>
+    {profile.about.map((t) => <p>{t}</p>)}
+    <p><a href={profile.github}>GitHub</a></p>
+  </main>
+</Site>

@@ -1,0 +1,21 @@
+{
+  "name": "homepage",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "DRAFTS=1 astro dev",
+    "build": "astro build && node scripts/check-private.mjs dist",
+    "preview:all": "DRAFTS=1 astro build --outDir dist-preview && node scripts/make-offline.mjs dist-preview",
+    "add": "node scripts/add.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-kr": "^6.0.1",
+    "@sun-typeface/suit": "^2.0.5",
+    "astro": "^7.5.5",
+    "gray-matter": "^4.0.3",
+    "katex": "^0.19.6",
+    "marked": "^18.4.5",
+    "subset-font": "^2.10.0"
+  }
+}

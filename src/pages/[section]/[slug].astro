@@ -1,0 +1,25 @@
+---
+// 마크다운 글. 차분하게 읽히는 잡지 지면.
+import '../../styles/site.css';
+import '@fontsource-variable/noto-serif-kr/wght.css';
+import { allPosts, relink, renderMd } from '../../lib/posts';
+import { bandFoot, bandTop, fontFace, themeBoot } from '../../lib/chrome';
+export const getStaticPaths = () => allPosts().filter((p) => p.kind === 'md').map((post) => ({ params: { section: post.section.id, slug: post.slug }, props: { post } }));
+const { post } = Astro.props;
+const posts = allPosts();
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{post.title} | woo94</title><meta name="description" content={post.summary} />
+    {post.draft && <meta name="robots" content="noindex" />}
+    <script is:inline set:html={themeBoot} />
+    <Fragment set:html={`<style>${fontFace()}</style>`} />
+  </head>
+  <body>
+    <Fragment set:html={bandTop(post)} />
+    <main class="prose"><h1>{post.title}</h1><p class="deck">{post.summary}</p><Fragment set:html={relink(renderMd(post.body), posts)} /></main>
+    <Fragment set:html={bandFoot(post, posts)} />
+  </body>
+</html>

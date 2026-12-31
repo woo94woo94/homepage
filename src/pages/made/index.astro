@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import { showDrafts, url } from '../../lib/posts';
+import { made } from '../../lib/profile';
+---
+<Site title="만든 것 | woo94" description="woo94가 만든 것" noindex={showDrafts} here="made">
+  <main id="main" class="page"><h1>만든 것</h1>
+    {made.map((m) => (
+      <article class="made"><h2>{m.name}</h2>
+        {m.about.map((t) => <p>{t}</p>)}
+        {m.steps && <ul>{m.steps.map(([img, name]) => <li><img src={url(`room/${img}.webp`)} width="640" height="640" alt="" loading="lazy" /><span>{name}</span></li>)}</ul>}
+      </article>
+    ))}
+  </main>
+</Site>

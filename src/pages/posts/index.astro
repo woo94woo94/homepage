@@ -1,0 +1,37 @@
+---
+// 글 목록. 달별로 묶고, 여덟 편이 넘으면 찾기 칸이 나온다.
+import Site from '../../layouts/Site.astro';
+import { allPosts, showDrafts, type Post } from '../../lib/posts';
+const posts = allPosts();
+const months = Object.entries(Object.groupBy(posts, (p) => p.date.slice(0, 7))) as [string, Post[]][];
+---
+<Site title="글 | woo94" description="woo94가 쓴 글" noindex={showDrafts} here="posts">
+  <main id="main" class="page">
+    <h1>글</h1>
+    {posts.length > 8 && <div class="find"><label for="q">찾기</label><input id="q" type="search" autocomplete="off" /></div>}
+    {posts.length === 0 && <p>아직 공개한 글이 없습니다.</p>}
+    {months.map(([m, list]) => (
+      <section class="month">
+        <h2>{+m.slice(0, 4)}년 {+m.slice(5)}월</h2>
+        <ol>
+          {list.map((p) => (
+            <li data-find={`${p.title} ${p.summary} ${p.series ?? ''} ${p.section.name}`.toLowerCase()}><a href={p.href}><strong>{p.title}</strong><span>{p.section.name}, {+p.date.slice(8)}일</span></a></li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p id="none" role="status" hidden>맞는 글이 없습니다. 다른 낱말로 찾아보세요.</p>
+  </main>
+  <script is:inline>
+    document.getElementById('q')?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let any = false;
+      for (const s of document.querySelectorAll('.month')) {
+        let hit = false;
+        for (const li of s.querySelectorAll('li')) { li.hidden = !li.dataset.find.includes(q); hit ||= !li.hidden; }
+        s.hidden = !hit; any ||= hit;
+      }
+      document.getElementById('none').hidden = any;
+    });
+  </script>
+</Site>
