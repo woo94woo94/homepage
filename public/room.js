@@ -64,7 +64,7 @@ const $ = (q) => document.querySelector(q), btn = $('#lamp'), sky = $('#sky'), n
 /** 이름 아래 한 줄: "눈 내리는 목요일 밤". 날씨를 모르면 시각만 적는다. */
 let known = false;
 const scene = () => { const d = new Date(clockNow() + 324e5), hr = d.getUTCHours(), p = picked(), when = p === 'light' ? '낮' : p === 'dark' ? '밤' : hr < 5 ? '새벽' : hr < 11 ? '아침' : hr < 17 ? '낮' : hr < 21 ? '저녁' : '밤';
-  const how = !known ? '' : W.thunder ? '천둥 치는 ' : W.snow ? '눈 내리는 ' : W.rain ? '비 오는 ' : W.fog ? '안개 낀 ' : W.cloud > .8 ? '흐린 ' : W.cloud < .35 ? '맑은 ' : ''; return `${how}${'일월화수목금토'[d.getUTCDay()]}요일 ${when}`; };
+  const how = !known ? '' : W.thunder ? '천둥 치는 ' : W.snow ? '눈 내리는 ' : W.rain ? '비 오는 ' : W.fog ? '안개 낀 ' : W.cloud > .8 ? '흐린 ' : W.cloud <= .5 ? '맑은 ' : ''; return `${how}${'일월화수목금토'[d.getUTCDay()]}요일 ${when}`; };
 const CLEAR = { cloud: 0, rain: 0, snow: 0, fog: 0, thunder: 0, wind: 0 }; let W = CLEAR, hand = null, handFor = '';
 const picked = () => { try { return sessionStorage.theme; } catch {} };
 /** 해 높이(도). 낮밤을 직접 바꾼 동안에는 그 시간대의 높이를 쓴다. */
@@ -85,7 +85,7 @@ function goal() {
 const now_ = { sun: [0, 0, 0], sky: [0, 0, 0], wx: [0, 0, 0, 0] }; let first = true, bolt = 0, nextBolt = 6;
 cv.addEventListener('click', (e) => { const n = at(e); if (n === 'lamp') flip(); else if (e.pointerType !== 'mouse') hot = hot === n ? '' : n; if (still) draw(0); });
 function draw(now) {
-  const dt = Math.min(.05, (now - prev) / 1000 || 0); if (ready && !first && !window.__fast) { slow = now - prev > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && res > .45) { res *= .78; slow = 0; size().catch(() => {}); } } prev = now; t += dt; const G = goal(), ease = (r) => still || first || window.__fast ? 1 : 1 - Math.exp(-dt * r), to = (a, b, r) => { for (let i = 0; i < a.length; i++) a[i] += (b[i] - a[i]) * ease(r); };
+  const dt = Math.min(.05, (now - prev) / 1000 || 0); if (ready && !first && !window.__fast) { if (now - prev < 200) slow = now - prev > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && res > .45) { res *= .78; slow = 0; size().catch(() => {}); } } prev = now; t += dt; const G = goal(), ease = (r) => still || first || window.__fast ? 1 : 1 - Math.exp(-dt * r), to = (a, b, r) => { for (let i = 0; i < a.length; i++) a[i] += (b[i] - a[i]) * ease(r); };
   to(k, G.k, 5); to(now_.sun, G.sun, 2.5); to(now_.sky, G.sky, 2.5); to(now_.wx, G.wx, 1.6); for (let i = 0; i < 4; i++) if (!G.wx[i] && now_.wx[i] < .01) now_.wx[i] = 0; first = false; sx += (mx - sx) * .04; sy += (my - sy) * .04;
   // 천둥: 드물게, 천천히 밝아졌다 사라지는 빛 (번쩍이지 않게)
   if (W.thunder && !still) { if (t > nextBolt) { bolt = t; nextBolt = t + 11 + Math.random() * 14; } } else nextBolt = t + 4; const b = t - bolt, fl = bolt && b < 3 ? .75 * ss(0, .35, b) * Math.exp(-b * 1.6) : 0;
