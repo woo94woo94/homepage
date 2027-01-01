@@ -9,6 +9,7 @@ Astro로 만든 정적 사이트입니다. 배포 대상은 GitHub Pages입니�
 | 글 넣기 | `npm run add -- 파일.html --section study --slug llm-basics --title "제목" --date 2026-12-30` |
 | 글 공개하기 | `drafts/<분야>/`의 파일을 `content/<분야>/`로 옮기기 |
 | 공개용 빌드 | `npm run build` (`content/`의 글만 들어갑니다) |
+| 사이트에 올리기 | `main`에 푸시하면 GitHub Actions가 https://woo94woo94.github.io/homepage/ 에 올립니다 |
 | 소개 문구 고치기 | `src/lib/profile.ts` |
 | 분야 고치기 | `src/lib/posts.ts`의 `SECTIONS` |
 
